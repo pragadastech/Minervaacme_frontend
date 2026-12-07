@@ -1,0 +1,69 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-content px-5 md:px-8;
+  }
+
+  .section-pad {
+    @apply py-section;
+  }
+
+  .display {
+    @apply font-display tracking-tight;
+  }
+
+  .admin-shell {
+    @apply min-h-screen bg-admin-bg text-chalk font-admin;
+  }
+
+  .admin-panel {
+    @apply rounded-xl border border-admin-border bg-admin-panel;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-theme bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-theme border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  .btn-admin {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-admin-accent px-4 py-2 text-sm font-medium text-ink transition hover:brightness-110;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none ring-accent transition focus:ring-2;
+  }
+
+  .admin-input {
+    @apply w-full rounded-lg border border-admin-border bg-ink/40 px-3 py-2 text-sm text-chalk outline-none ring-admin-accent transition placeholder:text-admin-muted focus:ring-2;
+  }
+
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+}
