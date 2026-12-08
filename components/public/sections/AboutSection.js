@@ -23,9 +23,9 @@ export default function AboutSection({
       />
 
       <div className="relative container-site section-pad">
-        <div className="grid items-center gap-8 sm:gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
+        <div className="grid items-center gap-8 sm:gap-10 md:grid-cols-[240px_1fr] md:gap-12 lg:grid-cols-[280px_1fr] lg:gap-14">
           <Reveal variant="left" className="order-2 md:order-1">
-            <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-[#d9e4e1] sm:max-w-md md:mx-0 md:max-w-none">
+            <div className="mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden bg-[#d9e4e1] sm:max-w-[240px] md:mx-0 md:max-w-none">
               {imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
