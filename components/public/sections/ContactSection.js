@@ -30,21 +30,21 @@ export default function ContactSection({ section }) {
   }
 
   return (
-    <section className="section-pad">
-      <div className="container-site grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <section id="contact" className="section-pad">
+      <div className="container-site grid items-start gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal variant="left">
           {section.subtitle && (
-            <p className="mb-3 text-xs uppercase tracking-[0.22em] text-accent">
+            <p className="mb-3 text-[11px] uppercase tracking-[0.22em] text-accent sm:text-xs">
               {section.subtitle}
             </p>
           )}
           {section.title && (
-            <h2 className="display text-3xl font-semibold md:text-5xl">
+            <h2 className="display text-[2rem] font-semibold sm:text-3xl md:text-5xl">
               {section.title}
             </h2>
           )}
           {section.content && (
-            <p className="mt-4 max-w-md text-muted md:text-lg md:leading-8">
+            <p className="mt-4 max-w-md text-[15px] text-muted sm:text-base md:text-lg md:leading-8">
               {section.content}
             </p>
           )}
@@ -52,9 +52,9 @@ export default function ContactSection({ section }) {
         <Reveal delay={0.1} variant="right">
           <form
             onSubmit={onSubmit}
-            className="space-y-4 border border-border bg-surface p-6 shadow-[0_20px_60px_-40px_rgba(11,15,20,0.35)] md:p-8"
+            className="space-y-4 border border-border bg-surface p-4 shadow-[0_20px_60px_-40px_rgba(11,15,20,0.35)] sm:p-6 md:p-8"
           >
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <input name="name" required placeholder="Name" className="input-field" />
               <input
                 name="email"

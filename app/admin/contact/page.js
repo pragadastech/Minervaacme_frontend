@@ -51,7 +51,7 @@ export default function ContactAdminPage() {
   return (
     <>
       <AdminTopbar title="Messages" />
-      <div className="flex-1 space-y-4 p-6">
+      <div className="admin-page space-y-4">
         <p className="text-sm text-admin-muted">
           Contact form submissions from the website.
         </p>

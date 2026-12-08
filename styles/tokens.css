@@ -9,9 +9,26 @@
   --font-display: "Syne", sans-serif;
   --font-body: "DM Sans", sans-serif;
   --font-admin: "IBM Plex Sans", sans-serif;
-  --section-y: 6rem;
+  --section-y: 4rem;
   --container-max: 1200px;
   --radius: 0.5rem;
+  --scrollbar-size: 8px;
+  --scrollbar-track: var(--color-background);
+  --scrollbar-thumb: color-mix(in srgb, var(--color-foreground) 18%, var(--color-border));
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-y: 5.5rem;
+    --scrollbar-size: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-y: 6.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

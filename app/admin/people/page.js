@@ -96,7 +96,7 @@ export default function PeopleAdminPage() {
   return (
     <>
       <AdminTopbar title="People" />
-      <div className="flex-1 space-y-6 p-6">
+      <div className="admin-page">
         <p className="max-w-2xl text-sm text-admin-muted">
           Add people dedicated to Minerva Acme — photo, name, relationship, and a short description.
         </p>

@@ -37,7 +37,7 @@ function LoginForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="admin-panel relative z-10 w-full max-w-md p-8 shadow-2xl shadow-black/40"
+      className="admin-panel relative z-10 w-full max-w-md p-5 shadow-2xl shadow-black/40 sm:p-8"
     >
       <p className="text-xs uppercase tracking-[0.28em] text-admin-accent">Minerva Acme</p>
       <h1 className="display mt-3 text-3xl font-semibold text-chalk">Welcome back</h1>
@@ -84,7 +84,7 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+    <div className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
       <div
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{

@@ -101,7 +101,7 @@ export default function ProductsAdminPage() {
   return (
     <>
       <AdminTopbar title="Products" />
-      <div className="flex-1 space-y-6 p-6">
+      <div className="admin-page">
         <p className="max-w-2xl text-sm text-admin-muted">
           Add a product with a name, image, description, and application link. Published products
           appear on the Minerva Acme landing page.

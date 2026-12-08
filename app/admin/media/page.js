@@ -41,7 +41,7 @@ export default function MediaPage() {
   return (
     <>
       <AdminTopbar title="Media library" />
-      <div className="flex-1 space-y-6 p-6">
+      <div className="admin-page">
         <div className="flex items-center justify-between gap-4">
           <p className="text-sm text-admin-muted">{items.length} assets</p>
           <label className="btn-admin cursor-pointer">

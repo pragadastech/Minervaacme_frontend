@@ -74,9 +74,14 @@ export default async function HomePage() {
         tagline={heroSubheadline}
         imageUrl={heroImage}
         primaryCtaLabel={hero.primary_cta_label || "View products"}
-        primaryCtaHref={hero.primary_cta_href || "#products"}
-        secondaryCtaLabel={hero.secondary_cta_label || "Meet the people"}
-        secondaryCtaHref={hero.secondary_cta_href || "#people"}
+        primaryCtaHref={hero.primary_cta_href || "/#products"}
+        secondaryCtaLabel={
+          (hero.secondary_cta_label || "See the people").replace(
+            /dedication/gi,
+            "people"
+          )
+        }
+        secondaryCtaHref={hero.secondary_cta_href || "/#people"}
       />
 
       <AboutSection
@@ -87,22 +92,19 @@ export default async function HomePage() {
         imageUrl={aboutCopy.image_url || ""}
       />
 
-      <section className="section-pad">
+      <section id="products" className="section-pad">
         <div className="container-site">
-          <div
-            id="products"
-            className="flex scroll-mt-20 flex-col gap-6 md:scroll-mt-24 md:flex-row md:items-end md:justify-between"
-          >
+          <div className="flex flex-col gap-4 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal className="max-w-2xl">
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+              <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
                 {productsCopy.eyebrow || "Products"}
               </p>
-              <h2 className="display text-3xl font-semibold md:text-5xl">
+              <h2 className="display text-[2rem] font-semibold sm:text-3xl md:text-5xl">
                 {productsCopy.title || "What we build"}
               </h2>
             </Reveal>
             <Reveal delay={0.08} className="max-w-md md:text-right">
-              <p className="text-muted">
+              <p className="text-[15px] text-muted sm:text-base">
                 {productsCopy.subtitle ||
                   `Applications and offerings from ${brand}, shaped with care and purpose.`}
               </p>
@@ -110,7 +112,7 @@ export default async function HomePage() {
           </div>
 
           {products.length ? (
-            <div className="mt-14 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 md:mt-14 md:gap-7 xl:grid-cols-3">
               {products.map((product, index) => (
                 <ProductCard key={product.id} product={product} index={index} />
               ))}
@@ -124,7 +126,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-y border-border bg-surface">
+      <section
+        id="people"
+        data-section="people"
+        className="relative overflow-hidden border-y border-border bg-surface"
+      >
         <div
           className="pointer-events-none absolute inset-0 opacity-70"
           style={{
@@ -134,23 +140,20 @@ export default async function HomePage() {
           aria-hidden
         />
         <div className="relative container-site section-pad">
-          <Reveal
-            id="people"
-            className="mx-auto max-w-3xl scroll-mt-20 text-center md:scroll-mt-24"
-          >
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
               {peopleCopy.eyebrow || "People"}
             </p>
-            <h2 className="display text-3xl font-semibold md:text-5xl">
+            <h2 className="display text-[2rem] font-semibold sm:text-3xl md:text-5xl">
               {peopleCopy.title || "Dedicated to people"}
             </h2>
-            <p className="mt-3 text-muted md:text-lg md:leading-7">
+            <p className="mt-3 text-[15px] text-muted sm:text-base md:text-lg md:leading-7">
               {peopleCopy.subtitle || `The people behind and around ${brand}.`}
             </p>
           </Reveal>
 
           {people.length ? (
-            <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
+            <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-12 md:mt-16 md:space-y-16">
               {people.map((person, index) => (
                 <PersonSpotlight
                   key={person.id}
@@ -168,18 +171,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div id="contact" className="scroll-mt-20 md:scroll-mt-24">
-        <ContactSection
-          section={{
-            title: contactCopy.title || "Get in touch",
-            subtitle: contactCopy.eyebrow || brand,
-            content:
-              contactCopy.content ||
-              `Have a question about ${brand}? Send a message and we’ll get back to you.`,
-            config: {},
-          }}
-        />
-      </div>
+      <ContactSection
+        section={{
+          title: contactCopy.title || "Get in touch",
+          subtitle: contactCopy.eyebrow || brand,
+          content:
+            contactCopy.content ||
+            `Have a question about ${brand}? Send a message and we’ll get back to you.`,
+          config: {},
+        }}
+      />
     </>
   );
 }

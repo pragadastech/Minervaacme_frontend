@@ -13,7 +13,7 @@ const emptyLanding = {
     image_url: "",
     primary_cta_label: "View products",
     primary_cta_href: "#products",
-    secondary_cta_label: "Meet the people",
+    secondary_cta_label: "See the people",
     secondary_cta_href: "#people",
   },
   products: {
@@ -122,7 +122,7 @@ export default function LandingAdminPage() {
   return (
     <>
       <AdminTopbar title="Landing page" />
-      <form onSubmit={onSubmit} className="flex-1 space-y-6 p-6">
+      <form onSubmit={onSubmit} className="admin-page">
         <p className="max-w-2xl text-sm text-admin-muted">
           Control hero, About Us, products, people, and contact section text from
           here. Product and people items still come from their own admin pages.

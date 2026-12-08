@@ -12,7 +12,7 @@ export default function AboutSection({
     `${brand} is built around products and people — the applications we create and the family that gives them meaning.`;
 
   return (
-    <section className="relative overflow-hidden border-b border-border">
+    <section id="about" className="relative overflow-hidden border-b border-border">
       <div
         className="pointer-events-none absolute inset-0 opacity-70"
         style={{
@@ -23,12 +23,9 @@ export default function AboutSection({
       />
 
       <div className="relative container-site section-pad">
-        <div
-          id="about"
-          className="grid scroll-mt-20 items-center gap-10 md:scroll-mt-24 md:grid-cols-[0.9fr_1.1fr] md:gap-14"
-        >
+        <div className="grid items-center gap-8 sm:gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
           <Reveal variant="left" className="order-2 md:order-1">
-            <div className="aspect-[4/5] max-w-md overflow-hidden bg-[#d9e4e1] md:max-w-none">
+            <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-[#d9e4e1] sm:max-w-md md:mx-0 md:max-w-none">
               {imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -44,7 +41,7 @@ export default function AboutSection({
                       "linear-gradient(145deg, #0B0F14 0%, #134E4A 55%, #0D9488 140%)",
                   }}
                 >
-                  <span className="display text-3xl font-semibold text-white/80">
+                  <span className="display text-2xl font-semibold text-white/80 sm:text-3xl">
                     {brand}
                   </span>
                 </div>
@@ -53,13 +50,13 @@ export default function AboutSection({
           </Reveal>
 
           <Reveal variant="right" className="order-1 md:order-2">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
               {eyebrow}
             </p>
-            <h2 className="display text-3xl font-semibold tracking-tight md:text-5xl">
+            <h2 className="display text-[2rem] font-semibold tracking-tight sm:text-3xl md:text-5xl">
               {title}
             </h2>
-            <p className="mt-6 whitespace-pre-wrap text-base leading-7 text-muted md:text-lg md:leading-8">
+            <p className="mt-5 whitespace-pre-wrap text-[15px] leading-7 text-muted sm:mt-6 sm:text-base md:text-lg md:leading-8">
               {body}
             </p>
           </Reveal>

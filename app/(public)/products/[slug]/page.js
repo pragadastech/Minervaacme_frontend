@@ -45,8 +45,10 @@ export default async function ProductDetailPage({ params }) {
   const gallery = Array.isArray(product.gallery)
     ? product.gallery.filter(Boolean)
     : [];
-  const summary = product.summary || "";
-  const description = product.description || "";
+  const summary = (product.summary || "").trim();
+  const description = (product.description || "").trim();
+  // Single body copy — avoid duplicating the same text under "About this product"
+  const body = summary || description;
 
   return (
     <div className="relative overflow-hidden">
@@ -59,7 +61,7 @@ export default async function ProductDetailPage({ params }) {
         aria-hidden
       />
 
-      <div className="relative container-site section-pad pt-28 md:pt-36">
+      <div className="relative container-site pb-12 pt-20 sm:pb-14 sm:pt-24 md:pt-28">
         <Reveal>
           <Link
             href="/#products"
@@ -70,8 +72,11 @@ export default async function ProductDetailPage({ params }) {
           </Link>
         </Reveal>
 
-        <div className="mt-8 grid items-start gap-10 lg:mt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <Reveal variant="left">
+        <div className="mt-5 flex flex-col gap-6 sm:mt-6 lg:flex-row lg:items-start lg:gap-8">
+          <Reveal
+            variant="left"
+            className="w-full max-w-md shrink-0 lg:w-[380px] lg:max-w-[380px] xl:w-[420px] xl:max-w-[420px]"
+          >
             <div className="overflow-hidden bg-[#d9e4e1]">
               <div className="aspect-[4/5] md:aspect-[5/6]">
                 {product.image_url ? (
@@ -98,7 +103,7 @@ export default async function ProductDetailPage({ params }) {
             </div>
 
             {gallery.length > 0 ? (
-              <div className="mt-4 grid grid-cols-3 gap-3">
+              <div className="mt-3 grid grid-cols-3 gap-2">
                 {gallery.slice(0, 6).map((url, index) => (
                   <div
                     key={`${url}-${index}`}
@@ -116,42 +121,33 @@ export default async function ProductDetailPage({ params }) {
             ) : null}
           </Reveal>
 
-          <Reveal variant="right" className="lg:sticky lg:top-28">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+          <Reveal variant="right" className="min-w-0 flex-1 lg:sticky lg:top-24">
+            <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
               Product
             </p>
-            <h1 className="display text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
+            <h1 className="display text-[2rem] font-semibold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               {product.title}
             </h1>
 
-            {summary ? (
-              <p className="mt-5 text-lg leading-8 text-muted">{summary}</p>
-            ) : null}
-
-            {description ? (
-              <div className="mt-8 border-t border-border pt-8">
-                <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-ink">
-                  About this product
-                </h2>
-                <p className="mt-4 whitespace-pre-wrap text-base leading-7 text-muted md:leading-8">
-                  {description}
-                </p>
-              </div>
+            {body ? (
+              <p className="mt-3 whitespace-pre-wrap text-[15px] leading-7 text-muted sm:mt-4 sm:text-base sm:leading-7">
+                {body}
+              </p>
             ) : null}
 
             {features.length > 0 ? (
-              <div className="mt-8 border-t border-border pt-8">
-                <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-ink">
+              <div className="mt-5 border-t border-border pt-5">
+                <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-ink">
                   Highlights
                 </h2>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-3 space-y-2">
                   {features.map((feature, index) => {
                     const label =
                       typeof feature === "string"
                         ? feature
                         : feature?.title || feature?.label || String(feature);
                     return (
-                      <li key={`${label}-${index}`} className="flex gap-3 text-muted">
+                      <li key={`${label}-${index}`} className="flex gap-2.5 text-sm text-muted">
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
                           <Check className="h-3.5 w-3.5" strokeWidth={2} />
                         </span>
@@ -163,7 +159,7 @@ export default async function ProductDetailPage({ params }) {
               </div>
             ) : null}
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               {product.product_url ? (
                 <a
                   href={product.product_url}
@@ -171,7 +167,7 @@ export default async function ProductDetailPage({ params }) {
                   rel="noreferrer"
                   className="btn-primary inline-flex items-center gap-2"
                 >
-                  Open application
+                  Open
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                 </a>
               ) : null}
@@ -183,16 +179,16 @@ export default async function ProductDetailPage({ params }) {
         </div>
 
         {related.length > 0 ? (
-          <section className="mt-20 border-t border-border pt-14 md:mt-28">
+          <section className="mt-12 border-t border-border pt-10 sm:mt-14 sm:pt-12">
             <Reveal>
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
                 More from {brand}
               </p>
-              <h2 className="display text-3xl font-semibold md:text-4xl">
+              <h2 className="display text-2xl font-semibold sm:text-3xl">
                 Other products
               </h2>
             </Reveal>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {related.map((item, index) => (
                 <Reveal key={item.id} delay={index * 0.06}>
                   <Link
@@ -213,10 +209,10 @@ export default async function ProductDetailPage({ params }) {
                         </div>
                       )}
                     </div>
-                    <div className="border border-t-0 border-border px-5 py-4">
-                      <h3 className="display text-xl font-semibold">{item.title}</h3>
+                    <div className="border border-t-0 border-border px-4 py-3">
+                      <h3 className="display text-lg font-semibold">{item.title}</h3>
                       {(item.summary || item.description) && (
-                        <p className="mt-2 line-clamp-2 text-sm text-muted">
+                        <p className="mt-1.5 line-clamp-2 text-sm text-muted">
                           {item.summary || item.description}
                         </p>
                       )}

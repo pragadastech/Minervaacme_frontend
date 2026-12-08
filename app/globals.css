@@ -6,8 +6,17 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  [id="about"],
+  [id="products"],
+  [id="people"],
+  [id="contact"] {
+    scroll-margin-top: 0;
   }
 
   body {
@@ -17,15 +26,43 @@
   ::selection {
     background: color-mix(in srgb, var(--color-accent) 30%, transparent);
   }
+
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
 }
 
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-content px-5 md:px-8;
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 md:px-8;
   }
 
   .section-pad {
     @apply py-section;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply min-h-11 w-full sm:w-auto;
   }
 
   .display {
@@ -34,6 +71,10 @@
 
   .admin-shell {
     @apply min-h-screen bg-admin-bg text-chalk font-admin;
+    --scrollbar-track: #0f1419;
+    --scrollbar-thumb: #2a3648;
+    --scrollbar-thumb-hover: #14b8a6;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
   .admin-panel {
@@ -49,15 +90,19 @@
   }
 
   .btn-admin {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-admin-accent px-4 py-2 text-sm font-medium text-ink transition hover:brightness-110;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-admin-accent px-4 py-2 text-sm font-medium text-ink transition hover:brightness-110 sm:min-h-0;
   }
 
   .input-field {
-    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none ring-accent transition focus:ring-2;
+    @apply min-h-11 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-base outline-none ring-accent transition focus:ring-2 sm:min-h-0 sm:py-2 sm:text-sm;
   }
 
   .admin-input {
-    @apply w-full rounded-lg border border-admin-border bg-ink/40 px-3 py-2 text-sm text-chalk outline-none ring-admin-accent transition placeholder:text-admin-muted focus:ring-2;
+    @apply min-h-11 w-full rounded-lg border border-admin-border bg-ink/40 px-3 py-2.5 text-base text-chalk outline-none ring-admin-accent transition placeholder:text-admin-muted focus:ring-2 sm:min-h-0 sm:py-2 sm:text-sm;
+  }
+
+  .admin-page {
+    @apply flex-1 space-y-6 overflow-x-auto p-4 sm:p-6;
   }
 
   .line-clamp-4 {

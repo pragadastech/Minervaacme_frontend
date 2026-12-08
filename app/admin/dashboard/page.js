@@ -28,7 +28,7 @@ export default function DashboardPage() {
   return (
     <>
       <AdminTopbar title="Dashboard" />
-      <div className="flex-1 space-y-8 p-6">
+      <div className="admin-page space-y-8">
         <div>
           <h2 className="display text-2xl font-semibold text-chalk">Minerva Acme content</h2>
           <p className="mt-2 max-w-xl text-sm text-admin-muted">

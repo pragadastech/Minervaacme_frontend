@@ -1,12 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
 import { useAuthStore } from "@/store/auth";
+import { useAdminShell } from "@/components/admin/shell/AdminShellContext";
 
 export default function AdminTopbar({ title }) {
   const router = useRouter();
   const { user, clearSession } = useAuthStore();
+  const { openSidebar } = useAdminShell();
 
   function logout() {
     clearSession();
@@ -14,12 +16,28 @@ export default function AdminTopbar({ title }) {
   }
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-admin-border px-6">
-      <h1 className="text-lg font-medium text-chalk">{title}</h1>
-      <div className="flex items-center gap-4">
-        <div className="text-right">
-          <div className="text-sm text-chalk">{user?.full_name || "Admin"}</div>
-          <div className="text-xs text-admin-muted">{user?.email}</div>
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-admin-border bg-admin-bg/95 px-4 backdrop-blur sm:h-16 sm:px-6">
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={openSidebar}
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-admin-border text-admin-muted transition hover:text-chalk lg:hidden"
+          aria-label="Open menu"
+        >
+          <Menu className="h-4 w-4" />
+        </button>
+        <h1 className="truncate text-base font-medium text-chalk sm:text-lg">
+          {title}
+        </h1>
+      </div>
+      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <div className="min-w-0 text-right">
+          <div className="max-w-[7rem] truncate text-sm text-chalk sm:max-w-[12rem]">
+            {user?.full_name || "Admin"}
+          </div>
+          <div className="hidden max-w-[12rem] truncate text-xs text-admin-muted sm:block">
+            {user?.email}
+          </div>
         </div>
         <button
           type="button"
