@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AdminTopbar from "@/components/admin/shell/AdminTopbar";
+import ConfirmDialog from "@/components/admin/ui/ConfirmDialog";
 import { useAuthStore } from "@/store/auth";
 import { adminFetch } from "@/lib/api/client";
 import { uploadMedia } from "@/lib/api/admin";
@@ -22,6 +23,7 @@ export default function ProductsAdminPage() {
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [deleteId, setDeleteId] = useState(null);
 
   async function load() {
     const res = await adminFetch("/products", { token });
@@ -91,8 +93,10 @@ export default function ProductsAdminPage() {
     }
   }
 
-  async function onDelete(id) {
-    if (!confirm("Delete this product?")) return;
+  async function confirmDelete() {
+    if (!deleteId) return;
+    const id = deleteId;
+    setDeleteId(null);
     await adminFetch(`/products/${id}`, { method: "DELETE", token });
     if (editingId === id) resetForm();
     await load();
@@ -101,6 +105,16 @@ export default function ProductsAdminPage() {
   return (
     <>
       <AdminTopbar title="Products" />
+      <ConfirmDialog
+        open={Boolean(deleteId)}
+        title="Delete this product?"
+        description="This cannot be undone. The product will be removed from the landing page."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        danger
+        onClose={() => setDeleteId(null)}
+        onConfirm={confirmDelete}
+      />
       <div className="admin-page">
         <p className="max-w-2xl text-sm text-admin-muted">
           Add a product with a name, image, description, and application link. Published products
@@ -204,7 +218,7 @@ export default function ProductsAdminPage() {
                 <button type="button" className="text-sm text-admin-accent" onClick={() => startEdit(row)}>
                   Edit
                 </button>
-                <button type="button" className="text-sm text-red-400" onClick={() => onDelete(row.id)}>
+                <button type="button" className="text-sm text-red-400" onClick={() => setDeleteId(row.id)}>
                   Delete
                 </button>
               </div>

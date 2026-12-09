@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AdminTopbar from "@/components/admin/shell/AdminTopbar";
+import ConfirmDialog from "@/components/admin/ui/ConfirmDialog";
 import { useAuthStore } from "@/store/auth";
 import { adminFetch } from "@/lib/api/client";
 import { uploadMedia } from "@/lib/api/admin";
@@ -22,6 +23,7 @@ export default function PeopleAdminPage() {
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [deleteId, setDeleteId] = useState(null);
 
   async function load() {
     const res = await adminFetch("/people", { token });
@@ -86,8 +88,10 @@ export default function PeopleAdminPage() {
     }
   }
 
-  async function onDelete(id) {
-    if (!confirm("Remove this person?")) return;
+  async function confirmDelete() {
+    if (!deleteId) return;
+    const id = deleteId;
+    setDeleteId(null);
     await adminFetch(`/people/${id}`, { method: "DELETE", token });
     if (editingId === id) resetForm();
     await load();
@@ -96,6 +100,16 @@ export default function PeopleAdminPage() {
   return (
     <>
       <AdminTopbar title="People" />
+      <ConfirmDialog
+        open={Boolean(deleteId)}
+        title="Remove this person?"
+        description="This cannot be undone. They will no longer appear on the landing page."
+        confirmLabel="Remove"
+        cancelLabel="Cancel"
+        danger
+        onClose={() => setDeleteId(null)}
+        onConfirm={confirmDelete}
+      />
       <div className="admin-page">
         <p className="max-w-2xl text-sm text-admin-muted">
           Add people dedicated to Minerva Acme — photo, name, relationship, and a short description.
@@ -193,7 +207,7 @@ export default function PeopleAdminPage() {
                 <button type="button" className="text-sm text-admin-accent" onClick={() => startEdit(row)}>
                   Edit
                 </button>
-                <button type="button" className="text-sm text-red-400" onClick={() => onDelete(row.id)}>
+                <button type="button" className="text-sm text-red-400" onClick={() => setDeleteId(row.id)}>
                   Delete
                 </button>
               </div>

@@ -5,6 +5,7 @@ import ContactSection from "@/components/public/sections/ContactSection";
 import HeroSection from "@/components/public/sections/HeroSection";
 import ProductCard from "@/components/public/sections/ProductCard";
 import PersonSpotlight from "@/components/public/sections/PersonSpotlight";
+import VisionMissionSection from "@/components/public/sections/VisionMissionSection";
 
 export async function generateMetadata() {
   try {
@@ -51,6 +52,8 @@ export default async function HomePage() {
   const landing = website?.landing_config || {};
   const hero = landing.hero || {};
   const aboutCopy = landing.about || {};
+  const visionCopy = landing.vision || {};
+  const missionCopy = landing.mission || {};
   const productsCopy = landing.products || {};
   const peopleCopy = landing.people || {};
   const contactCopy = landing.contact || {};
@@ -91,6 +94,8 @@ export default async function HomePage() {
         content={aboutCopy.content || ""}
         imageUrl={aboutCopy.image_url || ""}
       />
+
+      <VisionMissionSection vision={visionCopy} mission={missionCopy} />
 
       <section id="products" className="section-pad">
         <div className="container-site">
@@ -153,7 +158,7 @@ export default async function HomePage() {
           </Reveal>
 
           {people.length ? (
-            <div className="mt-10 space-y-10 sm:mt-12 sm:space-y-12 md:mt-16 md:space-y-16">
+            <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-10 md:mt-12 md:space-y-12">
               {people.map((person, index) => (
                 <PersonSpotlight
                   key={person.id}

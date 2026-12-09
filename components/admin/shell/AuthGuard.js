@@ -2,45 +2,47 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useAuthStore } from "@/store/auth";
-import { getMe } from "@/lib/api/admin";
+import { useAuthHydrated } from "@/hooks/useAuthHydrated";
+import {
+  bootAuthenticatedSession,
+  resetAuthBoot,
+} from "@/lib/api/authSession";
 
 export default function AuthGuard({ children }) {
   const router = useRouter();
   const pathname = usePathname();
-  const accessToken = useAuthStore((s) => s.accessToken);
-  const setUser = useAuthStore((s) => s.setUser);
-  const clearSession = useAuthStore((s) => s.clearSession);
+  const hydrated = useAuthHydrated();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (!hydrated) return undefined;
+
     let cancelled = false;
 
-    async function verify() {
-      if (!accessToken) {
-        router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
-        return;
-      }
-
-      try {
-        const res = await getMe(accessToken);
-        if (!cancelled) {
-          setUser(res.data);
+    bootAuthenticatedSession()
+      .then((result) => {
+        if (cancelled) return;
+        if (result.ok) {
           setReady(true);
+          return;
         }
-      } catch {
-        clearSession();
-        router.replace("/admin/login");
-      }
-    }
+        resetAuthBoot();
+        router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        resetAuthBoot();
+        router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
+      });
 
-    verify();
     return () => {
       cancelled = true;
     };
-  }, [accessToken, pathname, router, setUser, clearSession]);
+    // Intentionally only re-run when storage hydration completes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated]);
 
-  if (!ready) {
+  if (!hydrated || !ready) {
     return (
       <div className="admin-shell flex min-h-screen items-center justify-center">
         <div className="h-8 w-8 animate-pulse rounded-full border-2 border-admin-accent border-t-transparent" />

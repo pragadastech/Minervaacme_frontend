@@ -34,7 +34,6 @@ export default function AdminSidebar({ open = false, onClose }) {
           "fixed inset-0 z-40 bg-black/55 backdrop-blur-sm transition lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0"
         )}
-        onClick={onClose}
         aria-hidden={!open}
       />
 

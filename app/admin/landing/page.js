@@ -37,6 +37,16 @@ const emptyLanding = {
     content: "",
     image_url: "",
   },
+  vision: {
+    eyebrow: "Vision",
+    title: "Our vision",
+    content: "",
+  },
+  mission: {
+    eyebrow: "Mission",
+    title: "Our mission",
+    content: "",
+  },
 };
 
 function normalizeLanding(data = {}) {
@@ -48,6 +58,8 @@ function normalizeLanding(data = {}) {
     people: { ...emptyLanding.people, ...(data.people || {}) },
     contact: { ...emptyLanding.contact, ...(data.contact || {}) },
     about: { ...emptyLanding.about, ...(data.about || {}) },
+    vision: { ...emptyLanding.vision, ...(data.vision || {}) },
+    mission: { ...emptyLanding.mission, ...(data.mission || {}) },
   };
 }
 
@@ -66,13 +78,16 @@ export default function LandingAdminPage() {
   }, [token]);
 
   function setSection(section, field, value) {
-    setLanding((prev) => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
-        [field]: value,
-      },
-    }));
+    setLanding((prev) => {
+      const base = normalizeLanding(prev);
+      return {
+        ...base,
+        [section]: {
+          ...base[section],
+          [field]: value,
+        },
+      };
+    });
   }
 
   async function onUpload(e, section, field = "image_url") {
@@ -100,7 +115,9 @@ export default function LandingAdminPage() {
     setSaving(true);
     setMessage("");
     try {
-      const res = await updateLanding(token, { landing_config: landing });
+      // Always send a fully normalized payload so vision/mission are included
+      const payload = normalizeLanding(landing);
+      const res = await updateLanding(token, { landing_config: payload });
       setLanding(normalizeLanding(res.data));
       setMessage("Content saved — refresh the site to see it");
     } catch (err) {
@@ -268,6 +285,64 @@ export default function LandingAdminPage() {
                 No image
               </div>
             )}
+          </div>
+        </section>
+
+        <section className="admin-panel space-y-4 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-medium text-chalk">Vision section</h2>
+            <a href="/#vision" target="_blank" rel="noreferrer" className="text-xs text-admin-accent">
+              Open #vision →
+            </a>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <input
+              className="admin-input"
+              placeholder="Eyebrow"
+              value={landing.vision.eyebrow}
+              onChange={(e) => setSection("vision", "eyebrow", e.target.value)}
+            />
+            <input
+              className="admin-input"
+              placeholder="Title"
+              value={landing.vision.title}
+              onChange={(e) => setSection("vision", "title", e.target.value)}
+            />
+            <textarea
+              className="admin-input md:col-span-2 min-h-[120px]"
+              placeholder="Vision description"
+              value={landing.vision.content}
+              onChange={(e) => setSection("vision", "content", e.target.value)}
+            />
+          </div>
+        </section>
+
+        <section className="admin-panel space-y-4 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-medium text-chalk">Mission section</h2>
+            <a href="/#mission" target="_blank" rel="noreferrer" className="text-xs text-admin-accent">
+              Open #mission →
+            </a>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <input
+              className="admin-input"
+              placeholder="Eyebrow"
+              value={landing.mission.eyebrow}
+              onChange={(e) => setSection("mission", "eyebrow", e.target.value)}
+            />
+            <input
+              className="admin-input"
+              placeholder="Title"
+              value={landing.mission.title}
+              onChange={(e) => setSection("mission", "title", e.target.value)}
+            />
+            <textarea
+              className="admin-input md:col-span-2 min-h-[120px]"
+              placeholder="Mission description"
+              value={landing.mission.content}
+              onChange={(e) => setSection("mission", "content", e.target.value)}
+            />
           </div>
         </section>
 
