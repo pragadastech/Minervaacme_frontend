@@ -1,7 +1,7 @@
 import Reveal from "@/components/public/shared/Reveal";
 import { toParagraphs } from "@/lib/formatText";
 
-function StatementCard({ id, eyebrow, title, content, delay = 0 }) {
+function StatementCard({ id, title, content, delay = 0 }) {
   const paragraphs = toParagraphs(content);
 
   return (
@@ -10,11 +10,6 @@ function StatementCard({ id, eyebrow, title, content, delay = 0 }) {
         id={id}
         className="flex h-full scroll-mt-24 flex-col border border-border bg-surface px-5 py-6 sm:px-7 sm:py-8 md:scroll-mt-28"
       >
-        {eyebrow ? (
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
-            {eyebrow}
-          </p>
-        ) : null}
         <h2 className="display text-[1.75rem] font-semibold tracking-tight sm:text-3xl md:text-4xl">
           {title}
         </h2>
@@ -54,13 +49,11 @@ export default function VisionMissionSection({ vision = {}, mission = {} }) {
         <div className="grid items-stretch gap-5 sm:gap-6 md:grid-cols-2 md:gap-8">
           <StatementCard
             id="vision"
-            eyebrow={vision.eyebrow || "Vision"}
             title={visionTitle}
             content={visionContent}
           />
           <StatementCard
             id="mission"
-            eyebrow={mission.eyebrow || "Mission"}
             title={missionTitle}
             content={missionContent}
             delay={0.08}

@@ -38,18 +38,19 @@ const emptyLanding = {
     image_url: "",
   },
   vision: {
-    eyebrow: "Vision",
     title: "Our vision",
     content: "",
   },
   mission: {
-    eyebrow: "Mission",
     title: "Our mission",
     content: "",
   },
 };
 
 function normalizeLanding(data = {}) {
+  const { eyebrow: _visionEyebrow, ...visionRest } = data.vision || {};
+  const { eyebrow: _missionEyebrow, ...missionRest } = data.mission || {};
+
   return {
     ...emptyLanding,
     ...data,
@@ -58,8 +59,8 @@ function normalizeLanding(data = {}) {
     people: { ...emptyLanding.people, ...(data.people || {}) },
     contact: { ...emptyLanding.contact, ...(data.contact || {}) },
     about: { ...emptyLanding.about, ...(data.about || {}) },
-    vision: { ...emptyLanding.vision, ...(data.vision || {}) },
-    mission: { ...emptyLanding.mission, ...(data.mission || {}) },
+    vision: { ...emptyLanding.vision, ...visionRest },
+    mission: { ...emptyLanding.mission, ...missionRest },
   };
 }
 
@@ -295,13 +296,7 @@ export default function LandingAdminPage() {
               Open #vision →
             </a>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <input
-              className="admin-input"
-              placeholder="Eyebrow"
-              value={landing.vision.eyebrow}
-              onChange={(e) => setSection("vision", "eyebrow", e.target.value)}
-            />
+          <div className="grid gap-4">
             <input
               className="admin-input"
               placeholder="Title"
@@ -309,7 +304,7 @@ export default function LandingAdminPage() {
               onChange={(e) => setSection("vision", "title", e.target.value)}
             />
             <textarea
-              className="admin-input md:col-span-2 min-h-[120px]"
+              className="admin-input min-h-[120px]"
               placeholder="Vision description"
               value={landing.vision.content}
               onChange={(e) => setSection("vision", "content", e.target.value)}
@@ -324,13 +319,7 @@ export default function LandingAdminPage() {
               Open #mission →
             </a>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <input
-              className="admin-input"
-              placeholder="Eyebrow"
-              value={landing.mission.eyebrow}
-              onChange={(e) => setSection("mission", "eyebrow", e.target.value)}
-            />
+          <div className="grid gap-4">
             <input
               className="admin-input"
               placeholder="Title"
@@ -338,7 +327,7 @@ export default function LandingAdminPage() {
               onChange={(e) => setSection("mission", "title", e.target.value)}
             />
             <textarea
-              className="admin-input md:col-span-2 min-h-[120px]"
+              className="admin-input min-h-[120px]"
               placeholder="Mission description"
               value={landing.mission.content}
               onChange={(e) => setSection("mission", "content", e.target.value)}
