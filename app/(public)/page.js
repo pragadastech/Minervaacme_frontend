@@ -7,6 +7,8 @@ import ProductCard from "@/components/public/sections/ProductCard";
 import PersonSpotlight from "@/components/public/sections/PersonSpotlight";
 import VisionMissionSection from "@/components/public/sections/VisionMissionSection";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata() {
   try {
     const website = await getWebsite();
